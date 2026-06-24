@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Abhay Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+
+body{
+background:white;
+color:#111827;
+}
+
+
+
+/* NAV */
+
+nav{
+
+height:75px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 8%;
+
+background:white;
+
+position:fixed;
+top:0;
+width:100%;
+z-index:10;
+
+box-shadow:0 2px 15px #0002;
+
+}
+
+
+.logo{
+
+font-size:28px;
+font-weight:bold;
+
+}
+
+.logo span{
+color:#4f46e5;
+}
+
+
+
+nav a{
+
+text-decoration:none;
+margin-left:25px;
+color:#111827;
+font-weight:600;
+cursor:pointer;
+transition:color 0.3s ease;
+
+}
+
+
+
+nav a:hover{
+color:#4f46e5;
+}
+
+
+
+
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:space-around;
+
+padding:90px 8%;
+
+position:relative;
+
+overflow:hidden;
+
+background:white;
+
+flex-wrap:wrap;
+gap:40px;
+
+}
+
+
+
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+inset:0;
+
+
+background-image:
+
+radial-gradient(circle,#777 2px,transparent 3px),
+linear-gradient(120deg,transparent 49%,#ddd 50%,transparent 51%),
+linear-gradient(30deg,transparent 49%,#ddd 50%,transparent 51%);
+
+
+background-size:
+
+90px 90px,
+180px 180px,
+220px 220px;
+
+
+opacity:.45;
+
+z-index:0;
+
+}
+
+
+
+
+.hero-content{
+
+position:relative;
+z-index:2;
+flex:1;
+min-width:300px;
+
+}
+
+
+.hero h1{
+
+font-size:65px;
+line-height:1.2;
+
+}
+
+
+.hero h1 span{
+
+color:#ff7200;
+
+}
+
+
+
+.hero p{
+
+font-size:25px;
+margin:20px 0;
+color:#666;
+
+}
+
+
+
+
+.btn{
+
+background:#3726e5;
+
+color:white;
+
+border:none;
+
+padding:14px 30px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:background 0.3s ease, transform 0.3s ease;
+
+}
+
+.btn:hover{
+
+background:#2a1fb8;
+transform:translateY(-2px);
+
+}
+
+
+/* PROFILE CONTAINER */
+
+.profile-wrapper{
+
+position:relative;
+z-index:2;
+flex-shrink:0;
+
+}
+
+.profile-outer-circle{
+
+width:420px;
+height:420px;
+
+border-radius:50%;
+
+background:linear-gradient(135deg, #ff7200, #4f46e5);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+padding:8px;
+
+box-shadow:0 20px 60px rgba(255, 114, 0, 0.3), 
+           0 0 30px rgba(79, 70, 229, 0.2);
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+.profile-middle-circle{
+
+width:100%;
+height:100%;
+
+border-radius:50%;
+
+background:white;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+padding:12px;
+
+box-shadow:inset 0 0 20px rgba(0, 0, 0, 0.05);
+
+}
+
+.profile-container{
+
+width:100%;
+height:100%;
+
+border-radius:50%;
+
+overflow:hidden;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:linear-gradient(135deg, #f0f4ff, #f5f9ff);
+
+position:relative;
+
+}
+
+.profile{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+object-position:center;
+
+display:block;
+
+transition:transform 0.3s ease;
+
+}
+
+.profile-container:hover .profile{
+
+transform:scale(1.05);
+
+}
+
+.profile-status{
+
+position:absolute;
+bottom:20px;
+right:20px;
+
+width:24px;
+height:24px;
+
+background:#10b981;
+
+border:3px solid white;
+
+border-radius:50%;
+
+box-shadow:0 4px 12px rgba(16, 185, 129, 0.4);
+
+animation:pulse 2s ease-in-out infinite;
+
+}
+
+@keyframes float{
+0%, 100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-20px);
+}
+}
+
+@keyframes pulse{
+0%, 100%{
+box-shadow:0 4px 12px rgba(16, 185, 129, 0.4), 0 0 0 0 rgba(16, 185, 129, 0.4);
+}
+50%{
+box-shadow:0 4px 12px rgba(16, 185, 129, 0.4), 0 0 0 10px rgba(16, 185, 129, 0);
+}
+}
+
+
+.social img{
+
+width:50px;
+height:50px;
+margin:10px 12px;
+cursor:pointer;
+transition:transform 0.3s ease, filter 0.3s ease;
+filter:brightness(0.9);
+
+}
+
+.social img:hover{
+
+transform:scale(1.2) rotate(5deg);
+filter:brightness(1);
+
+}
+
+
+
+
+/* COMMON */
+
+section{
+
+padding:90px 8%;
+
+min-height:450px;
+
+}
+
+
+
+.title{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:40px;
+
+color:white;
+
+}
+
+
+
+
+/* BLUE AREA */
+
+#skills,
+#projects,
+#contact{
+
+
+background:linear-gradient(
+135deg,
+#004aad,
+#001f54
+);
+
+color:white;
+
+}
+
+
+
+
+/* SKILLS */
+
+
+.skills{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(150px,1fr));
+
+gap:25px;
+
+}
+
+
+
+.skill{
+
+background:#071a3d;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 10px 30px #0005;
+
+transition:transform 0.3s ease, box-shadow 0.3s ease;
+
+border:2px solid transparent;
+
+}
+
+.skill:hover{
+
+transform:translateY(-15px);
+box-shadow:0 20px 50px #0008;
+border-color:#ff7200;
+
+}
+
+
+
+.skill img{
+
+width:60px;
+margin-bottom:15px;
+transition:transform 0.3s ease;
+
+}
+
+.skill:hover img{
+
+transform:rotate(10deg) scale(1.1);
+
+}
+
+.skill h3{
+
+font-size:18px;
+margin-top:10px;
+
+}
+
+
+
+
+/* PROJECTS */
+
+
+.projects{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+}
+
+
+
+
+.card{
+
+background:#071a3d;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px #0005;
+
+transition:transform 0.3s ease, box-shadow 0.3s ease;
+
+border:2px solid transparent;
+
+overflow:hidden;
+
+}
+
+.card:hover{
+
+transform:translateY(-15px);
+box-shadow:0 20px 50px #0008;
+border-color:#ff7200;
+
+}
+
+.card h2{
+
+font-size:24px;
+margin-bottom:10px;
+
+}
+
+.card p{
+
+color:#dbeafe;
+
+margin-top:10px;
+line-height:1.6;
+
+}
+
+
+
+.card button{
+
+margin-top:20px;
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:20px;
+
+background:#ff7200;
+
+cursor:pointer;
+
+color:white;
+font-weight:600;
+transition:background 0.3s ease, transform 0.3s ease;
+font-size:16px;
+
+}
+
+.card button:hover{
+
+background:#ff6000;
+transform:scale(1.05);
+
+}
+
+
+
+
+/* CONTACT */
+
+
+#contact p{
+
+font-size:22px;
+
+color:#e0f2fe;
+
+text-align:center;
+
+margin:20px 0;
+
+}
+
+
+
+
+/* MODAL */
+
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+inset:0;
+
+background:#0009;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:20;
+
+}
+
+
+
+.modal-box{
+
+background:white;
+
+color:#111;
+
+width:90%;
+
+max-width:450px;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 25px 50px #0003;
+
+border:2px solid #ff7200;
+
+animation:slideUp 0.3s ease;
+
+}
+
+@keyframes slideUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.close{
+
+float:right;
+
+cursor:pointer;
+
+font-size:25px;
+
+font-weight:bold;
+
+transition:color 0.3s ease, transform 0.3s ease;
+
+}
+
+.close:hover{
+
+color:#ff7200;
+transform:rotate(90deg);
+
+}
+
+.modal-box h2{
+
+margin-bottom:20px;
+color:#004aad;
+
+}
+
+input{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+border:2px solid #ddd;
+border-radius:8px;
+font-size:14px;
+box-sizing:border-box;
+transition:border-color 0.3s ease;
+
+}
+
+input:focus{
+
+outline:none;
+border-color:#4f46e5;
+box-shadow:0 0 0 4px rgba(79, 70, 229, 0.1);
+
+}
+
+
+.result{
+
+background:linear-gradient(135deg, #f0f9ff, #e0f7ff);
+
+padding:20px;
+
+margin-top:15px;
+
+border-radius:8px;
+
+border-left:4px solid #ff7200;
+
+font-size:16px;
+
+color:#004aad;
+
+}
+
+.result strong{
+
+color:#004aad;
+font-size:18px;
+
+}
+
+@media (max-width: 768px) {
+
+.hero {
+padding: 90px 5%;
+}
+
+.profile-outer-circle,
+.profile-wrapper {
+width: 280px;
+height: 280px;
+}
+
+.hero h1 {
+font-size: 45px;
+}
+
+.hero p {
+font-size: 20px;
+}
+
+nav a {
+margin-left: 15px;
+font-size: 14px;
+}
+
+section {
+padding: 60px 5%;
+}
+
+.title {
+font-size: 32px;
+}
+
+.social img {
+width: 40px;
+height: 40px;
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+
+<nav>
+
+<div class="logo">
+Abhay<span>.</span>
+</div>
+
+
+<div>
+
+<a onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</a>
+<a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a>
+<a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a>
+<a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+
+</div>
+
+</nav>
+
+
+
+
+<div class="hero" id="home">
+
+
+<div class="hero-content">
+
+
+<h1>
+
+Hi There,
+
+<br>
+
+I'm <span>Abhay</span>
+
+</h1>
+
+
+
+<p>
+Frontend Developer | JavaScript Enthusiast
+</p>
+
+
+
+<button class="btn" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">
+
+About Me ↓
+
+</button>
+
+
+
+<div class="social">
+
+
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" title="LinkedIn">
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub" title="GitHub">
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" title="Twitter">
+
+
+</div>
+
+
+</div>
+
+
+<!-- ENHANCED PROFILE CIRCLE WITHOUT YELLOW BACKGROUND -->
+
+<div class="profile-wrapper">
+<div class="profile-outer-circle">
+<div class="profile-middle-circle">
+<div class="profile-container">
+<img class="profile"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeHXepw4PS9_KpyC6YO_OV7VQtl5DTH8kQfekWOLmmlQ&s=10" 
+alt="Abhay Profile Picture">
+<div class="profile-status"></div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+
+<section id="skills">
+
+
+<h2 class="title">
+Skills & Abilities
+</h2>
+
+
+
+<div class="skills">
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+
+<h3>HTML</h3>
+
+</div>
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+
+<h3>CSS</h3>
+
+</div>
+
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+
+<h3>JavaScript</h3>
+
+</div>
+
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+
+<h3>React</h3>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<section id="projects">
+
+
+<h2 class="title">
+
+Projects
+
+</h2>
+
+
+
+<div class="projects">
+
+
+<div class="card">
+
+
+<h2>SIP Calculator</h2>
+
+
+<p>
+Calculate your systematic investment plan returns with this interactive tool. Enter your monthly investment, expected return percentage, and investment duration to see your financial growth.
+</p>
+
+
+
+<button onclick="openCalc()">
+
+View Project
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+<section id="contact">
+
+
+<h2 class="title">
+
+Contact
+
+</h2>
+
+
+<p>
+
+📧 Email : abhay@email.com
+
+</p>
+
+<p>
+
+💼 Open to opportunities and collaborations
+
+</p>
+
+
+</section>
+
+
+
+
+<div class="modal" id="modal">
+
+
+<div class="modal-box">
+
+
+<span class="close" onclick="closeCalc()">✖</span>
+
+
+<h2>SIP Calculator</h2>
+
+
+
+<input id="amount" placeholder="Monthly Investment Amount (₹)" type="number" min="0" step="100">
+
+
+<input id="rate" placeholder="Expected Return % per annum" type="number" min="0" max="100" step="0.1">
+
+
+<input id="years" placeholder="Investment Duration (Years)" type="number" min="1" max="50" step="1">
+
+
+<button class="btn" onclick="calc()" style="width:100%; margin-top:15px;">
+
+Calculate
+
+</button>
+
+
+
+<div class="result" id="result">
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+<script>
+
+
+function openCalc(){
+
+document.getElementById('modal').style.display="flex";
+document.body.style.overflow="hidden";
+
+}
+
+
+
+function closeCalc(){
+
+document.getElementById('modal').style.display="none";
+document.body.style.overflow="auto";
+
+}
+
+
+
+function calc(){
+
+
+let p=Number(document.getElementById('amount').value);
+
+let r=Number(document.getElementById('rate').value)/12/100;
+
+let y=Number(document.getElementById('years').value);
+
+if(p<=0 || r<0 || y<=0){
+document.getElementById('result').innerHTML='<strong style="color:#e24b4a;">❌ Please enter valid numbers</strong>';
+return;
+}
+
+let m=y*12;
+
+
+let future=p*((Math.pow(1+r,m)-1)/r)*(1+r);
+
+let invested=p*m;
+
+let gains=Math.round(future-invested);
+
+
+document.getElementById('result').innerHTML=`
+<strong>✓ Calculation Results:</strong><br><br>
+<strong style="color:#004aad;">Total Invested:</strong><br>
+₹${(invested).toLocaleString("en-IN")}<br><br>
+<strong style="color:#004aad;">Future Value:</strong><br>
+₹${Math.round(future).toLocaleString("en-IN")}<br><br>
+<strong style="color:#10b981;">Expected Gains:</strong><br>
+₹${gains.toLocaleString("en-IN")}
+`;
+
+}
+
+document.getElementById('modal').addEventListener('click', function(event) {
+if(event.target === this) closeCalc();
+});
+
+document.addEventListener('keydown', function(event) {
+if(event.key === 'Escape') closeCalc();
+});
+
+
+</script>
+
+
+</body>
+</html>
